@@ -1,21 +1,34 @@
 # Papers
 
-这是一个轻量的本地 + Git 文献管理仓库。
+这是一个轻量的本地 + Git 文献索引仓库。
 
 核心约定：
 
 - `pdfs/`：本地保存 PDF，不提交到 GitHub。
-- `papers/`：每篇文献一个 Markdown，记录题名、作者、DOI、标签、阅读笔记等。
-- `papers/index.md`：文献总索引，便于检索和排序。
+- `papers/index.md`：维护全部文献的索引信息。
 - `bib/references.bib`：可选 BibTeX 汇总，方便以后接入 LaTeX、Zotero 或 Pandoc。
+
+暂时只做索引管理，不记录阅读状态，也不维护每篇文献的详细笔记。
 
 ## 推荐工作流
 
 1. 把 PDF 放进 `pdfs/`，文件名建议使用 `年份-第一作者-短标题.pdf`。
-2. 复制 `papers/_template.md` 为新文献笔记，例如 `papers/2024-smith-transformer-review.md`。
-3. 在 Markdown 的 front matter 中填入基础信息，并把 `pdf` 指向本地 PDF 路径。
-4. 在 `papers/index.md` 中加一行索引。
-5. 提交 Markdown、BibTeX 和索引到 GitHub。PDF 默认不会被提交。
+2. 在 `papers/index.md` 里新增一行，填写标题、作者、年份、DOI、链接和本地 PDF 路径。
+3. 如需写 BibTeX，再把条目补到 `bib/references.bib`。
+4. 提交索引和 BibTeX 到 GitHub。PDF 默认不会被提交。
+
+## 索引字段
+
+`papers/index.md` 当前使用这些字段：
+
+- 年份
+- 标题
+- 作者
+- 期刊/会议
+- DOI
+- 标签
+- PDF
+- 链接
 
 ## GitHub 同步
 
@@ -30,8 +43,8 @@ git push -u origin main
 之后日常同步：
 
 ```powershell
-git add README.md papers bib .gitignore
-git commit -m "Update paper notes"
+git add README.md papers/index.md bib/references.bib .gitignore
+git commit -m "Update paper index"
 git push
 ```
 
