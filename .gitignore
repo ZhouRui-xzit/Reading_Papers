@@ -1,0 +1,14 @@
+# Local PDF library. Keep PDFs on this machine; sync metadata notes instead.
+pdfs/**/*.pdf
+*.pdf
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Temporary exports
+tmp/
+exports/
